@@ -1,0 +1,93 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() && getUserData().role == role;
+    }
+
+    function hasAnyRole(roles) {
+      return isSignedIn() && getUserData().role in roles;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.role == 'user';
+      allow update: if isOwner(userId) &&
+                    request.resource.data.role == resource.data.role &&
+                    request.resource.data.isActive == resource.data.isActive;
+
+      // Notifications subcollection
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+        allow write: if false; // Only backend/FCM should write
+      }
+    }
+
+    // Blood requests
+    match /blood_requests/{requestId} {
+      allow read: if isSignedIn() && (
+        resource.data.requesterUid == request.auth.uid ||
+        hasAnyRole(['bloodBank', 'partner', 'admin'])
+      );
+      allow create: if isSignedIn() &&
+                    request.resource.data.requesterUid == request.auth.uid &&
+                    request.resource.data.status == 'pending';
+      allow update: if isSignedIn() && (
+        (isOwner(resource.data.requesterUid) && request.resource.data.status in ['pending', 'cancelled']) ||
+        hasAnyRole(['bloodBank', 'partner', 'admin'])
+      );
+      allow delete: if false;
+    }
+
+    // Hospitals & Blood Banks (Public info)
+    match /hospitals/{hospitalId} {
+      allow read: if isSignedIn();
+      allow write: if hasRole('admin');
+    }
+
+    match /blood_banks/{bankId} {
+      allow read: if isSignedIn();
+      allow write: if hasRole('admin');
+    }
+
+    // Inventory
+    match /blood_inventory/{inventoryId} {
+      allow read: if isSignedIn();
+      allow write: if hasAnyRole(['bloodBank', 'admin']);
+    }
+
+    // QR Verification Tokens
+    match /verification_tokens/{tokenId} {
+      allow read: if isSignedIn() && (
+        resource.data.requesterUid == request.auth.uid ||
+        hasAnyRole(['bloodBank', 'partner', 'admin'])
+      );
+      allow create: if isSignedIn() && request.resource.data.requesterUid == request.auth.uid;
+      allow update: if hasAnyRole(['bloodBank', 'partner', 'admin']) &&
+                    resource.data.usedAt == null &&
+                    request.resource.data.usedAt != null;
+    }
+
+    // Audit Logs
+    match /audit_logs/{logId} {
+      allow read: if hasRole('admin');
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Tasks: Complete Blood Link User Application
+
+- [ ] Project Setup & Config
+    - [ ] Set up `lib/config/app_config.dart` for API keys
+    - [ ] Update `pubspec.yaml` with any missing packages (e.g., `http`)
+- [ ] Enhanced Models
+    - [ ] Update `UserModel` with all profile fields
+    - [ ] Update `BloodRequestModel` with tracking fields
+    - [ ] Create `NotificationModel`
+- [ ] Advanced Services
+    - [ ] Implement `GeoapifyService` (Geocoding, Places, Tiles)
+    - [ ] Enhance `LocationService` with better error handling
+    - [ ] Implement basic `NotificationService`
+- [ ] Profile Flow
+    - [ ] Fully functional `ProfileScreen` (Edit/Save)
+    - [ ] Create `CompleteProfileScreen` for new users
+- [ ] Blood Request System
+    - [ ] Robust `RequestBloodScreen` with hospital search
+    - [ ] Implement `RequestTrackingScreen` with visual timeline
+    - [ ] Fix `MyRequestsScreen` with detailed cards
+- [ ] Map & Finder
+    - [ ] Fully functional `BloodFinderScreen` with real nearby data
+- [ ] Home Screen & Startup
+    - [ ] Finalize `HomeScreen` shortcuts and navigation
+    - [ ] Update `main.dart` with profile completion logic
+- [ ] Security & Finalization
+    - [ ] Update Firestore security rules
+    - [ ] Final `flutter analyze` and cleanup
+    - [ ] Generate and verify Release APK on physical device

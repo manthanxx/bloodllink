@@ -1,0 +1,91 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && getUserData().role == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isBloodBank() {
+      return hasRole('blood_bank');
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin(); // Only Admin can manage roles and status
+      allow update: if request.auth.uid == userId &&
+                    request.resource.data.role == resource.data.role; // User can update profile but NOT role
+    }
+
+    // Blood Banks
+    match /blood_banks/{bankId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+      allow update: if isBloodBank() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Inventory
+    match /blood_inventory/{inventoryId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isBloodBank();
+
+      // Enforce non-negative units
+      allow update: if (isAdmin() || isBloodBank()) &&
+                    request.resource.data.availableUnits >= 0 &&
+                    request.resource.data.reservedUnits >= 0 &&
+                    request.resource.data.dispatchedUnits >= 0;
+    }
+
+    // Blood Requests
+    match /blood_requests/{requestId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAdmin() || isBloodBank() ||
+                    (request.auth.uid == resource.data.requesterUid && resource.data.status == 'pending');
+    }
+
+    // Delivery Requests
+    match /delivery_requests/{deliveryId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || isBloodBank();
+      // Partners can update status via verification flow (requires backend-like logic or specific rule checks)
+      allow update: if isAuthenticated();
+    }
+
+    // Partners
+    match /partners/{partnerId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAdmin() || (request.auth.uid == resource.data.uid &&
+                    request.resource.data.verificationStatus == resource.data.verificationStatus);
+    }
+
+    // Hospitals
+    match /hospitals/{hospitalId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Audit Logs
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated(); // All apps can log actions
+      allow update, delete: if false; // Immutable
+    }
+  }
+}

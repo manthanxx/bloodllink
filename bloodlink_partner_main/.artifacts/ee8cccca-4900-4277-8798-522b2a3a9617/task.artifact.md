@@ -1,0 +1,8 @@
+- `[ ]` 1. Audit & enhance theme and shared widgets (colors, typography, cards, badges)
+- `[ ]` 2. Polish Home Dashboard & Online/Offline status toggle
+- `[ ]` 3. Refine Delivery Requests & Delivery Details screens (emphasizing Hospital Destination)
+- `[ ]` 4. Upgrade Pickup & Blood Collection workflow screens
+- `[ ]` 5. Enhance Active Delivery & Map screens with bottom info sheets and step navigation
+- `[ ]` 6. Perfect Delivery Completion & History screens
+- `[ ]` 7. Polish Profile, Verification, Notifications, Settings & Support screens
+- `[ ]` 8. Run flutter analyze and final verification

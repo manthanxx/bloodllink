@@ -1,0 +1,47 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "blood_inventory",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "bloodBankId", "order": "ASCENDING" },
+        { "fieldPath": "availableUnits", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "blood_inventory",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "bloodBankId", "order": "ASCENDING" },
+        { "fieldPath": "expiryDate", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "blood_requests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "bloodBankId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "isEmergency", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "blood_requests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "bloodBankId", "order": "ASCENDING" },
+        { "fieldPath": "requestTime", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "delivery_requests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "bloodBankId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

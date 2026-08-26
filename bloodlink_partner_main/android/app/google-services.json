@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "79594282486",
+    "project_id": "blood-link-4750a",
+    "storage_bucket": "blood-link-4750a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:79594282486:android:5feffc3c862cbc5770bbd7",
+        "android_client_info": {
+          "package_name": "com.hibecode.bloodlink"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "79594282486-4d68pfqsuodfmujcs3vmcr34leti6vbo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hibecode.bloodlink",
+            "certificate_hash": "b60ce51639b533ac0c63c6febbb58a3bc9c67671"
+          }
+        },
+        {
+          "client_id": "79594282486-5qqqvisg34fm4amft105qk1j8fh3vhkq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWg0pRB5NpdSJCgsy5yLvg6o53SA3ISjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "79594282486-5qqqvisg34fm4amft105qk1j8fh3vhkq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "79594282486-crf0a6u3n339ikm9pihreddj68j2t6af.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hibecode.bloodlink"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:79594282486:android:ac6959b5e6a83c8170bbd7",
+        "android_client_info": {
+          "package_name": "com.hibecode.bloodlink_partner_main"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "79594282486-5qqqvisg34fm4amft105qk1j8fh3vhkq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWg0pRB5NpdSJCgsy5yLvg6o53SA3ISjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "79594282486-5qqqvisg34fm4amft105qk1j8fh3vhkq.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "79594282486-crf0a6u3n339ikm9pihreddj68j2t6af.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hibecode.bloodlink"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

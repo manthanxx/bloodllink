@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Users collection
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isSignedIn();
+      allow update: if isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+    }
+
+    // Partners collection
+    match /partners/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['verificationStatus', 'role']);
+    }
+
+    // Blood Requests
+    match /blood_requests/{requestId} {
+      allow read: if isSignedIn() && (resource.data.hospitalId == request.auth.uid || getUserRole() == 'admin');
+      allow create: if isSignedIn() && request.resource.data.hospitalId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.hospitalId == request.auth.uid;
+    }
+
+    // Delivery Requests
+    match /delivery_requests/{deliveryId} {
+      allow read: if isSignedIn();
+      allow create: if false; // Admin/Cloud Function only
+
+      allow update: if isSignedIn() && (
+        // Partner accepting
+        (resource.data.status == 'requested' && request.resource.data.status == 'accepted' && request.resource.data.assignedPartnerId == request.auth.uid) ||
+        // Assigned partner updating status
+        (resource.data.assignedPartnerId == request.auth.uid) ||
+        // Hospital confirming delivery (optional if QR flow is used)
+        (resource.data.hospitalId == request.auth.uid)
+      );
+    }
+
+    // Delivery Events (Audit Log)
+    match /delivery_events/{eventId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn(); // In production, limited by Cloud Functions or strict logic
+      allow update, delete: if false;
+    }
+
+    // Verification Tokens
+    match /verification_tokens/{tokenId} {
+      allow read: if isSignedIn();
+      allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedAt', 'usedBy']);
+      allow create, delete: if false;
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.recipientId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.recipientId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'updatedAt']);
+      allow create, delete: if false;
+    }
+  }
+}

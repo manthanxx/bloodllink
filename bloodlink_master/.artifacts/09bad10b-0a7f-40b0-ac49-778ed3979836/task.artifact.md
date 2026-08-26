@@ -1,0 +1,7 @@
+- [x] Restore GeoapifyConfig URLs
+- [x] Fix Google Sign-In Firestore doc creation in AuthRepository
+- [x] Ensure CompleteProfileScreen saves all fields correctly
+- [x] Update BloodFinderScreen (Distance, Stock, Live Centering)
+- [x] Fix Blood Request flow (Hospital coordinates & Status)
+- [x] Verify Android Manifest permissions
+- [x] Final Stability Check & Analyzer Fixes
